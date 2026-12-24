@@ -27,7 +27,7 @@
          "screenshot": ["/assets/images/homepage/carousel_homepage/screenshot_mac_full_window.png", ["/assets/images/homepage/carousel_homepage/screenshot_windows.png", ["/assets/images/homepage/carousel_homepage/screenshot_linux.png"],
          "url": "{{ site.url | remove: 'https://' }}",
          "operatingSystem": ["macOS", "Windows", "Linux", "Unix"],
-         "softwareVersion": ["{{ site.data.release.version }}"],
+         {% comment %}"softwareVersion": ["{{ site.data.release.version }}"],{% endcomment %}
          "offers": {
             "@type": "Offer",
             "price": "0"
