@@ -10,6 +10,8 @@
     <language>en</language>
     <pubDate>{{ rel.pubdate }}</pubDate>
 
+    {%- comment %}
+    TODO: remove this comment block when the first official release ships.
     <item>
       	<title>{{ site.brand }} {{ rel.version }}</title>
       	<link>{{ site.url }}</link>
@@ -24,6 +26,7 @@
       	type="application/octet-stream"/>
       	<sparkle:minimumSystemVersion>{{ rel.min_macos }}.0</sparkle:minimumSystemVersion>
     </item>
+    {% endcomment %}
 
     <item>
       	<title>Transmission 4.0.6</title>
