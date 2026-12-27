@@ -16,24 +16,24 @@ description: Development builds from the tip of the main branch.
 
          <div class="alert alert-warning" role="alert">
             <h5 class="alert-heading">These are unsigned development builds</h5>
-            <p class="mb-2"><i class="fa-brands fa-apple">&nbsp;</i>&nbsp;<strong>macOS</strong> will say the app is from an unidentified developer. Control-click the app, choose <em>Open</em>, and confirm &mdash; or run <code>xattr -dr com.apple.quarantine Transmission.app</code> in Terminal.</p>
+            <p class="mb-2"><i class="fa-brands fa-apple">&nbsp;</i>&nbsp;<strong>macOS</strong> will say the app is from an unidentified developer. Control-click the app, choose <em>Open</em>, and confirm &mdash; or run <code>xattr -dr com.apple.quarantine {{ site.brand }}.app</code> in Terminal.</p>
             <p class="mb-0"><i class="fa-brands fa-windows">&nbsp;</i>&nbsp;<strong>Windows</strong> SmartScreen may warn about an unknown publisher &mdash; click <em>More info &rarr; Run anyway</em>. The MSI also needs the <a href="https://aka.ms/vs/17/release/vc_redist.x64.exe">Microsoft Visual C++ Redistributable</a> for your architecture (x64, arm64, or x86).</p>
          </div>
 
          <div class="row mb-3 text-center">
-            <section class="col-lg-4 themed-grid-col pt-3">
+            <section class="col-lg-6 themed-grid-col pt-3">
                <div class="card h-100">
                   <div class="card-body"> <img src="/assets/images/distro_logos/apple_logo.svg" class="mb-3 distro-logo" alt="Apple Logo" aria-hidden="true">
                      <h3>macOS</h3>
                      <p>
                         <a href="{{ base }}/{{ n.assets.macos }}">{{ n.assets.macos }}</a><br/>
                         <i class="fa-brands fa-apple">&nbsp;</i>Universal (Apple Silicon &amp; Intel)<br/>
-                        Requires macOS 11 or later
+                        Requires macOS 12 or later
                      </p>
                   </div>
                </div>
             </section>
-            <section class="col-lg-4 themed-grid-col pt-3">
+            <section class="col-lg-6 themed-grid-col pt-3">
                <div class="card h-100">
                   <div class="card-body"> <img src="/assets/images/distro_logos/windows_logo.svg" class="mb-3 distro-logo" alt="Windows" aria-hidden="true">
                      <h3>Windows</h3>
@@ -46,14 +46,27 @@ description: Development builds from the tip of the main branch.
                   </div>
                </div>
             </section>
-            <section class="col-lg-4 themed-grid-col pt-3">
+            <section class="col-lg-6 themed-grid-col pt-3">
+               <div class="card h-100">
+                  <div class="card-body"> <img src="/assets/images/distro_logos/ubuntu_logo.svg" class="mb-3 distro-logo" alt="Ubuntu" aria-hidden="true">
+                     <h3>Ubuntu</h3>
+<pre class="d-inline-block align-top mw-100 text-start mb-0"><code>$ sudo add-apt-repository ppa:retransmission/nightly
+$ sudo apt install retransmission # for GUI apps
+$ sudo apt install retransmission-daemon # for servers</code></pre>
+                     <p>
+                        <a href="https://launchpad.net/~retransmission/+archive/ubuntu/nightly">Our nightly PPA</a>, updated daily
+                     </p>
+                  </div>
+               </div>
+            </section>
+            <section class="col-lg-6 themed-grid-col pt-3">
                <div class="card h-100">
                   <div class="card-body"> <img src="/assets/images/distro_logos/box.png" class="mb-3" alt="Source" aria-hidden="true" style="height:60px;">
                      <h3>Source</h3>
                      <p>
                         The nightly source tarball is dated, so grab the current one from the <a href="{{ release }}">release page</a>.
                         <br/>
-                        <small class="text-muted">Linux &amp; Unix: build from source, or use your distro's package.</small>
+                        <small class="text-muted">Other Linux &amp; Unix: build from source, or use your distro's package.</small>
                      </p>
                   </div>
                </div>
