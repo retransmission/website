@@ -8,3 +8,5 @@ assets:
   win_x64: Retransmission-nightly-x64.msi
   win_arm64: Retransmission-nightly-arm64.msi
   win_x86: Retransmission-nightly-x86.msi
+  linux_x86_64: Retransmission-nightly-x86_64.AppImage
+  linux_aarch64: Retransmission-nightly-aarch64.AppImage
