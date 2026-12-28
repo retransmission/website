@@ -187,6 +187,7 @@ background: linear-gradient(to right, #140A17 0%, #041e2a 50%, #140A17 100%);
 
 .distro-logo {
   height:  100px;
+  font-size: 106px;
 }
 
 @media (prefers-color-scheme: dark) {
