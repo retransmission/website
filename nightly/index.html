@@ -18,14 +18,11 @@ description: Development builds from the tip of the main branch.
             <div class="card-body row align-items-center text-center text-md-start">
                <div class="col-md-3 text-center"><i class="fa-brands fa-apple d-inline-block mb-3 mb-md-0 distro-logo" aria-hidden="true"></i></div>
                <div class="col-md-9">
-                  <h3>macOS</h3>
-                  <p>
-                     <a href="{{ base }}/{{ n.assets.macos }}">{{ n.assets.macos }}</a><br/>
-                     <i class="fa-brands fa-apple">&nbsp;</i>Universal (Apple Silicon &amp; Intel)<br/>
-                     Requires macOS 12 or later
-                  </p>
+                  <h3 class="d-inline-block me-2">macOS</h3>
+                  &bull;&nbsp;<a href="{{ base }}/{{ n.assets.macos }}">universal.zip</a>
                   <p class="small mb-0">
-                     This build is unsigned, so macOS will refuse to open it at first.
+                     Requires macOS 12 or later.
+                     The build is unsigned, so macOS will refuse to open it at first.
                      Try it once, then go to <em>System Settings &rarr; Privacy &amp; Security</em>, scroll down, and click <em>Open Anyway</em> &mdash;
                      or run <code>xattr -dr com.apple.quarantine {{ site.brand }}.app</code> in Terminal.
                   </p>
@@ -36,15 +33,13 @@ description: Development builds from the tip of the main branch.
             <div class="card-body row align-items-center text-center text-md-start">
                <div class="col-md-3 text-center"><img src="/assets/images/distro_logos/windows_logo.svg" class="mb-3 mb-md-0 distro-logo" alt="Windows" aria-hidden="true"></div>
                <div class="col-md-9">
-                  <h3>Windows</h3>
-                  <p>
-                     <a href="{{ base }}/{{ n.assets.win_x64 }}">{{ n.assets.win_x64 }}</a> <br/>
-                     <a href="{{ base }}/{{ n.assets.win_arm64 }}">{{ n.assets.win_arm64 }}</a> <br/>
-                     <a href="{{ base }}/{{ n.assets.win_x86 }}">{{ n.assets.win_x86 }}</a> <br/>
-                     Qt6 &middot; requires Windows 10 or later
-                  </p>
+                  <h3 class="d-inline-block me-2">Windows</h3>
+                  &bull;&nbsp;<a class="me-2" href="{{ base }}/{{ n.assets.win_x64 }}">x64.msi</a>
+                  &bull;&nbsp;<a class="me-2" href="{{ base }}/{{ n.assets.win_arm64 }}">arm64.msi</a>
+                  &bull;&nbsp;<a href="{{ base }}/{{ n.assets.win_x86 }}">x86.msi</a>
                   <p class="small mb-0">
-                     These builds are unsigned, so SmartScreen may warn about an unknown publisher.
+                     Requires Windows 10 or later.
+                     The builds are unsigned, so SmartScreen may warn about an unknown publisher.
                      Click <em>More info &rarr; Run anyway</em>.
                      They also need the <a href="https://aka.ms/vs/17/release/vc_redist.x64.exe">Microsoft Visual C++ Redistributable</a> for your architecture (x64, arm64, or x86).
                   </p>
@@ -129,6 +124,9 @@ $ sudo apt install retransmission-daemon # for servers</code></pre>
          fetch(releaseApi, { headers: { Accept: "application/vnd.github+json" } })
             .then(response => response.ok ? response.json() : Promise.reject())
             .then(releaseData => {
+               for (const { browser_download_url: url, size } of releaseData.assets) {
+                  document.querySelector(`a[href="${url}"]`)?.append(`\u00a0(${Math.round(size / 1e6)}\u00a0MB)`);
+               }
                const assetsByName = new Map(releaseData.assets.map(asset => [asset.name, Date.parse(asset.updated_at)]));
                // The rolling release keeps its first publication date; replaced assets date each refresh.
                const timestamps = requiredAssets.map(name => assetsByName.get(name));
