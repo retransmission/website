@@ -48,6 +48,20 @@ description: Development builds from the tip of the main branch.
          </section>
          <section class="card mb-3">
             <div class="card-body row align-items-center text-center text-md-start">
+               <div class="col-md-3 text-center"><img src="/assets/images/distro_logos/linux_logo.svg" class="mb-3 mb-md-0 distro-logo" alt="Linux" aria-hidden="true"></div>
+               <div class="col-md-9">
+                  <h3 class="d-inline-block me-2">Linux</h3>
+                  &bull;&nbsp;<a class="me-2" href="{{ base }}/{{ n.assets.linux_x86_64 }}">x86_64.AppImage</a>
+                  &bull;&nbsp;<a href="{{ base }}/{{ n.assets.linux_aarch64 }}">arm64.AppImage</a>
+                  <p class="small mb-0">
+                     Requires Ubuntu 24.04, Debian 12, or later; other distros need glibc 2.36 or later.
+                     The Qt desktop app in a single file: make it executable with <code>chmod +x</code>, then open it.
+                  </p>
+               </div>
+            </div>
+         </section>
+         <section class="card mb-3">
+            <div class="card-body row align-items-center text-center text-md-start">
                <div class="col-md-3 text-center"><img src="/assets/images/distro_logos/ubuntu_logo.svg" class="mb-3 mb-md-0 distro-logo" alt="Ubuntu" aria-hidden="true"></div>
                <div class="col-md-9">
                   <h3>Ubuntu</h3>
@@ -55,7 +69,7 @@ description: Development builds from the tip of the main branch.
 $ sudo apt install retransmission # for GUI apps
 $ sudo apt install retransmission-daemon # for servers</code></pre>
                   <p class="mb-0">
-                     <a href="https://launchpad.net/~retransmission/+archive/ubuntu/nightly">Our nightly PPA</a>, updated daily
+                     <a href="https://launchpad.net/~retransmission/+archive/ubuntu/nightly">Our nightly PPA</a> for Ubuntu 26.04 or later, updated daily
                   </p>
                </div>
             </div>

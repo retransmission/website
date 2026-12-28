@@ -35,8 +35,16 @@
 .fa-apple:before {
   content: "\f179";
 }
+/* The font's glyph is the pre-2021 logo, so draw the current one in the text color */
 .fa-windows:before {
-  content: "\f17a";
+  content: "";
+  display: inline-block;
+  width: 0.875em;
+  height: 0.875em;
+  vertical-align: -0.1em;
+  background: currentColor;
+  -webkit-mask: url("images/distro_logos/windows_logo.svg") center / contain no-repeat;
+  mask: url("images/distro_logos/windows_logo.svg") center / contain no-repeat;
 }
 .fa-linux:before {
   content: "\f17c";
