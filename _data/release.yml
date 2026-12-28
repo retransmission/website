@@ -11,7 +11,7 @@
 version: "4.1.3"
 pubdate: "Mon, 29 Jun 2026 21:00:00 -0400"   # appcast <pubDate>, RFC-822
 sparkle_version: "14718.1.399"               # appcast <sparkle:version> (build)
-min_macos: "11.0"                            # display text + minimum system version
+min_macos: "12.0"                            # display text + minimum system version
 
 # Sparkle signature for the macOS DMG. Regenerate with the fork's signing key.
 dsa_signature: ""                            # TODO: fill when the 4.1.3 DMG is signed
