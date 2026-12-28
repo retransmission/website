@@ -16,7 +16,7 @@ description: Development builds from the tip of the main branch.
 
          <div class="alert alert-warning" role="alert">
             <h5 class="alert-heading">These are unsigned development builds</h5>
-            <p class="mb-2"><i class="fa-brands fa-apple">&nbsp;</i>&nbsp;<strong>macOS</strong> will say the app is from an unidentified developer. Control-click the app, choose <em>Open</em>, and confirm &mdash; or run <code>xattr -dr com.apple.quarantine {{ site.brand }}.app</code> in Terminal.</p>
+            <p class="mb-2"><i class="fa-brands fa-apple">&nbsp;</i>&nbsp;<strong>macOS</strong> will refuse to open the app at first. Try it once, then go to <em>System Settings &rarr; Privacy &amp; Security</em>, scroll down, and click <em>Open Anyway</em> &mdash; or run <code>xattr -dr com.apple.quarantine {{ site.brand }}.app</code> in Terminal.</p>
             <p class="mb-0"><i class="fa-brands fa-windows">&nbsp;</i>&nbsp;<strong>Windows</strong> SmartScreen may warn about an unknown publisher &mdash; click <em>More info &rarr; Run anyway</em>. The MSI also needs the <a href="https://aka.ms/vs/17/release/vc_redist.x64.exe">Microsoft Visual C++ Redistributable</a> for your architecture (x64, arm64, or x86).</p>
          </div>
 
