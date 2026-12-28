@@ -14,12 +14,6 @@ description: Development builds from the tip of the main branch.
          <p id="nightly-refreshed" class="small text-muted mb-3" hidden>Refreshed <time id="nightly-refreshed-at"></time><span id="nightly-commit" hidden> from commit <a id="nightly-commit-link"></a></span></p>
          <p class="lead mb-4">Automated builds from the very latest {{ site.brand }} source &mdash; the tip of <code>main</code>, refreshed on every successful build. They have the newest features and fixes, and the newest bugs. For everyday use, grab a tested release from the <a href="/download">downloads page</a> instead.</p>
 
-         <div class="alert alert-warning" role="alert">
-            <h5 class="alert-heading">These are unsigned development builds</h5>
-            <p class="mb-2"><i class="fa-brands fa-apple">&nbsp;</i>&nbsp;<strong>macOS</strong> will refuse to open the app at first. Try it once, then go to <em>System Settings &rarr; Privacy &amp; Security</em>, scroll down, and click <em>Open Anyway</em> &mdash; or run <code>xattr -dr com.apple.quarantine {{ site.brand }}.app</code> in Terminal.</p>
-            <p class="mb-0"><i class="fa-brands fa-windows">&nbsp;</i>&nbsp;<strong>Windows</strong> SmartScreen may warn about an unknown publisher &mdash; click <em>More info &rarr; Run anyway</em>. The MSI also needs the <a href="https://aka.ms/vs/17/release/vc_redist.x64.exe">Microsoft Visual C++ Redistributable</a> for your architecture (x64, arm64, or x86).</p>
-         </div>
-
          <div class="row mb-3 text-center">
             <section class="col-lg-6 themed-grid-col pt-3">
                <div class="card h-100">
@@ -29,6 +23,11 @@ description: Development builds from the tip of the main branch.
                         <a href="{{ base }}/{{ n.assets.macos }}">{{ n.assets.macos }}</a><br/>
                         <i class="fa-brands fa-apple">&nbsp;</i>Universal (Apple Silicon &amp; Intel)<br/>
                         Requires macOS 12 or later
+                     </p>
+                     <p class="small mb-0">
+                        This build is unsigned, so macOS will refuse to open it at first.
+                        Try it once, then go to <em>System Settings &rarr; Privacy &amp; Security</em>, scroll down, and click <em>Open Anyway</em> &mdash;
+                        or run <code>xattr -dr com.apple.quarantine {{ site.brand }}.app</code> in Terminal.
                      </p>
                   </div>
                </div>
@@ -42,6 +41,11 @@ description: Development builds from the tip of the main branch.
                         <a href="{{ base }}/{{ n.assets.win_arm64 }}">{{ n.assets.win_arm64 }}</a> <br/>
                         <a href="{{ base }}/{{ n.assets.win_x86 }}">{{ n.assets.win_x86 }}</a> <br/>
                         Qt6 &middot; requires Windows 10 or later
+                     </p>
+                     <p class="small mb-0">
+                        These builds are unsigned, so SmartScreen may warn about an unknown publisher.
+                        Click <em>More info &rarr; Run anyway</em>.
+                        They also need the <a href="https://aka.ms/vs/17/release/vc_redist.x64.exe">Microsoft Visual C++ Redistributable</a> for your architecture (x64, arm64, or x86).
                      </p>
                   </div>
                </div>
