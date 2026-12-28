@@ -14,68 +14,70 @@ description: Development builds from the tip of the main branch.
          <p id="nightly-refreshed" class="small text-muted mb-3" hidden>Refreshed <time id="nightly-refreshed-at"></time><span id="nightly-commit" hidden> from commit <a id="nightly-commit-link"></a></span></p>
          <p class="lead mb-4">Automated builds from the very latest {{ site.brand }} source &mdash; the tip of <code>main</code>, refreshed on every successful build. They have the newest features and fixes, and the newest bugs. For everyday use, grab a tested release from the <a href="/download">downloads page</a> instead.</p>
 
-         <div class="row mb-3 text-center">
-            <section class="col-lg-6 themed-grid-col pt-3">
-               <div class="card h-100">
-                  <div class="card-body"> <i class="fa-brands fa-apple d-inline-block mb-3 distro-logo" aria-hidden="true"></i>
-                     <h3>macOS</h3>
-                     <p>
-                        <a href="{{ base }}/{{ n.assets.macos }}">{{ n.assets.macos }}</a><br/>
-                        <i class="fa-brands fa-apple">&nbsp;</i>Universal (Apple Silicon &amp; Intel)<br/>
-                        Requires macOS 12 or later
-                     </p>
-                     <p class="small mb-0">
-                        This build is unsigned, so macOS will refuse to open it at first.
-                        Try it once, then go to <em>System Settings &rarr; Privacy &amp; Security</em>, scroll down, and click <em>Open Anyway</em> &mdash;
-                        or run <code>xattr -dr com.apple.quarantine {{ site.brand }}.app</code> in Terminal.
-                     </p>
-                  </div>
+         <section class="card mb-3">
+            <div class="card-body row align-items-center text-center text-md-start">
+               <div class="col-md-3 text-center"><i class="fa-brands fa-apple d-inline-block mb-3 mb-md-0 distro-logo" aria-hidden="true"></i></div>
+               <div class="col-md-9">
+                  <h3>macOS</h3>
+                  <p>
+                     <a href="{{ base }}/{{ n.assets.macos }}">{{ n.assets.macos }}</a><br/>
+                     <i class="fa-brands fa-apple">&nbsp;</i>Universal (Apple Silicon &amp; Intel)<br/>
+                     Requires macOS 12 or later
+                  </p>
+                  <p class="small mb-0">
+                     This build is unsigned, so macOS will refuse to open it at first.
+                     Try it once, then go to <em>System Settings &rarr; Privacy &amp; Security</em>, scroll down, and click <em>Open Anyway</em> &mdash;
+                     or run <code>xattr -dr com.apple.quarantine {{ site.brand }}.app</code> in Terminal.
+                  </p>
                </div>
-            </section>
-            <section class="col-lg-6 themed-grid-col pt-3">
-               <div class="card h-100">
-                  <div class="card-body"> <img src="/assets/images/distro_logos/windows_logo.svg" class="mb-3 distro-logo" alt="Windows" aria-hidden="true">
-                     <h3>Windows</h3>
-                     <p>
-                        <a href="{{ base }}/{{ n.assets.win_x64 }}">{{ n.assets.win_x64 }}</a> <br/>
-                        <a href="{{ base }}/{{ n.assets.win_arm64 }}">{{ n.assets.win_arm64 }}</a> <br/>
-                        <a href="{{ base }}/{{ n.assets.win_x86 }}">{{ n.assets.win_x86 }}</a> <br/>
-                        Qt6 &middot; requires Windows 10 or later
-                     </p>
-                     <p class="small mb-0">
-                        These builds are unsigned, so SmartScreen may warn about an unknown publisher.
-                        Click <em>More info &rarr; Run anyway</em>.
-                        They also need the <a href="https://aka.ms/vs/17/release/vc_redist.x64.exe">Microsoft Visual C++ Redistributable</a> for your architecture (x64, arm64, or x86).
-                     </p>
-                  </div>
+            </div>
+         </section>
+         <section class="card mb-3">
+            <div class="card-body row align-items-center text-center text-md-start">
+               <div class="col-md-3 text-center"><img src="/assets/images/distro_logos/windows_logo.svg" class="mb-3 mb-md-0 distro-logo" alt="Windows" aria-hidden="true"></div>
+               <div class="col-md-9">
+                  <h3>Windows</h3>
+                  <p>
+                     <a href="{{ base }}/{{ n.assets.win_x64 }}">{{ n.assets.win_x64 }}</a> <br/>
+                     <a href="{{ base }}/{{ n.assets.win_arm64 }}">{{ n.assets.win_arm64 }}</a> <br/>
+                     <a href="{{ base }}/{{ n.assets.win_x86 }}">{{ n.assets.win_x86 }}</a> <br/>
+                     Qt6 &middot; requires Windows 10 or later
+                  </p>
+                  <p class="small mb-0">
+                     These builds are unsigned, so SmartScreen may warn about an unknown publisher.
+                     Click <em>More info &rarr; Run anyway</em>.
+                     They also need the <a href="https://aka.ms/vs/17/release/vc_redist.x64.exe">Microsoft Visual C++ Redistributable</a> for your architecture (x64, arm64, or x86).
+                  </p>
                </div>
-            </section>
-            <section class="col-lg-6 themed-grid-col pt-3">
-               <div class="card h-100">
-                  <div class="card-body"> <img src="/assets/images/distro_logos/ubuntu_logo.svg" class="mb-3 distro-logo" alt="Ubuntu" aria-hidden="true">
-                     <h3>Ubuntu</h3>
-<pre class="d-inline-block align-top mw-100 text-start mb-0"><code>$ sudo add-apt-repository ppa:retransmission/nightly
+            </div>
+         </section>
+         <section class="card mb-3">
+            <div class="card-body row align-items-center text-center text-md-start">
+               <div class="col-md-3 text-center"><img src="/assets/images/distro_logos/ubuntu_logo.svg" class="mb-3 mb-md-0 distro-logo" alt="Ubuntu" aria-hidden="true"></div>
+               <div class="col-md-9">
+                  <h3>Ubuntu</h3>
+<pre class="text-start mb-0"><code>$ sudo add-apt-repository ppa:retransmission/nightly
 $ sudo apt install retransmission # for GUI apps
 $ sudo apt install retransmission-daemon # for servers</code></pre>
-                     <p>
-                        <a href="https://launchpad.net/~retransmission/+archive/ubuntu/nightly">Our nightly PPA</a>, updated daily
-                     </p>
-                  </div>
+                  <p class="mb-0">
+                     <a href="https://launchpad.net/~retransmission/+archive/ubuntu/nightly">Our nightly PPA</a>, updated daily
+                  </p>
                </div>
-            </section>
-            <section class="col-lg-6 themed-grid-col pt-3">
-               <div class="card h-100">
-                  <div class="card-body"> <img src="/assets/images/distro_logos/box.png" class="mb-3" alt="Source" aria-hidden="true" style="height:60px;">
-                     <h3>Source</h3>
-                     <p>
-                        The nightly source tarball is dated, so grab the current one from the <a href="{{ release }}">release page</a>.
-                        <br/>
-                        <small class="text-muted">Other Linux &amp; Unix: build from source, or use your distro's package.</small>
-                     </p>
-                  </div>
+            </div>
+         </section>
+         <section class="card mb-3">
+            <div class="card-body row align-items-center text-center text-md-start">
+               <div class="col-md-3 text-center"><img src="/assets/images/distro_logos/box.png" class="mb-3 mb-md-0 distro-logo" alt="Source" aria-hidden="true"></div>
+               <div class="col-md-9">
+                  <h3>Source</h3>
+                  <p class="mb-0">
+                     The nightly source tarball is dated, so grab the current one from the <a href="{{ release }}">release page</a>.
+                     <br/>
+                     <small class="text-muted">Other Linux &amp; Unix: build from source, or use your distro's package.</small>
+                  </p>
                </div>
-            </section>
-         </div>
+            </div>
+         </section>
 
          <p class="text-center mt-3"> <a href="{{ release }}" class="btn btn-outline-secondary" role="button">View the nightly release &amp; latest commit</a> </p>
       </div>
