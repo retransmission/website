@@ -12,7 +12,7 @@ description: Development builds from the tip of the main branch.
       <div class="container pb-4 pt-5 py-5">
          <h1 class="display-5 fw-bold">Nightly Builds</h1>
          <p id="nightly-refreshed" class="small text-muted mb-3" hidden>Refreshed <time id="nightly-refreshed-at"></time><span id="nightly-commit" hidden> from commit <a id="nightly-commit-link"></a></span></p>
-         <p class="lead mb-4"><a href="{{ release }}">Automated builds</a> from the very latest {{ site.brand }} source &mdash; the tip of <code>main</code>, refreshed on every successful build. They have the newest features and fixes, and the newest bugs. For everyday use, grab a tested release from the <a href="/download">downloads page</a> instead.</p>
+         <p class="lead mb-4"><a href="{{ release }}">Automated builds</a> with very newest features and the very newest bugs. Mostly only used for testing -- for stable use, grab a tested release from the <a href="/download">downloads page</a> instead.</p>
 
          <section class="card mb-3">
             <div class="card-body row align-items-center text-center text-md-start">
@@ -50,7 +50,7 @@ description: Development builds from the tip of the main branch.
             <div class="card-body row align-items-center text-center text-md-start">
                <div class="col-md-3 text-center"><img src="/assets/images/distro_logos/linux_logo.svg" class="mb-3 mb-md-0 distro-logo" alt="Linux" aria-hidden="true"></div>
                <div class="col-md-9">
-                  <h3 class="d-inline-block me-2">Linux</h3>
+                  <h3 class="d-inline-block me-2">Linux - AppImage</h3>
                   &bull;&nbsp;<a class="me-2" href="{{ base }}/{{ n.assets.linux_x86_64 }}">x86_64.AppImage</a>
                   &bull;&nbsp;<a href="{{ base }}/{{ n.assets.linux_aarch64 }}">arm64.AppImage</a>
                   <p class="small mb-0">
@@ -64,7 +64,7 @@ description: Development builds from the tip of the main branch.
             <div class="card-body row align-items-center text-center text-md-start">
                <div class="col-md-3 text-center"><img src="/assets/images/distro_logos/ubuntu_logo.svg" class="mb-3 mb-md-0 distro-logo" alt="Ubuntu" aria-hidden="true"></div>
                <div class="col-md-9">
-                  <h3>Ubuntu</h3>
+                  <h3 class="d-inline-block me-2">Linux - Ubuntu PPA</h3>
 <pre class="text-start mb-0"><code>$ sudo add-apt-repository ppa:retransmission/nightly
 $ sudo apt install retransmission # for GUI apps
 $ sudo apt install retransmission-daemon # for servers</code></pre>
