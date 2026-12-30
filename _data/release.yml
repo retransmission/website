@@ -21,9 +21,8 @@ dsa_signature: ""                            # TODO: fill when the 4.1.3 DMG is 
 sha256:
   dmg: ""
   win_x64: ""
+  win_arm64: ""
   win_x86: ""
-  win_qt5_x64: ""
-  win_qt5_x86: ""
   tarxz: ""
 
 # Release-notes highlights. The version is prepended to the first bullet.

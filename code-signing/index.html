@@ -1,0 +1,33 @@
+---
+layout: default
+title: Code Signing Policy
+description: Who signs our Windows installers, and what Retransmission sends over the network.
+# GitHub names of the maintainers who approve signatures in SignPath
+approvers: [ckerr, mikedld]
+---
+{% assign maintainers = site.data.authors.sections | where: "section", "Maintainers" | first %}
+   <main id="content">
+      <div class="container px-4 py-5">
+         <h1 class="display-5 fw-bold mb-4">Code Signing Policy</h1>
+         <p class="lead">Free code signing provided by <a href="https://signpath.io/">SignPath.io</a>, certificate by <a href="https://signpath.org/">SignPath Foundation</a>.</p>
+         <p>This covers the Windows installers of our releases and betas. <a href="/nightly">Nightly builds</a> are unsigned.</p>
+
+         <h2 class="mt-4">Team roles</h2>
+         <ul>
+            <li>Committers and reviewers:
+               {% for person in maintainers.people %}<a href="https://github.com/{{ person.github }}">{{ person.name | escape }}</a>{% unless forloop.last %}, {% endunless %}{% endfor %}</li>
+            <li>Approvers:
+               {% for approver in page.approvers %}{% assign person = maintainers.people | where: "github", approver | first %}<a href="https://github.com/{{ person.github }}">{{ person.name | escape }}</a>{% unless forloop.last %}, {% endunless %}{% endfor %}</li>
+         </ul>
+
+         <h2 class="mt-4">Privacy policy</h2>
+         <p>{{ site.brand }} has no ads, analytics, or user accounts. Like other BitTorrent clients, it needs the network to work:</p>
+         <ul>
+            <li>Trackers and other peers see your IP address and the torrents you share with them. The app also downloads the trackers' icons from their websites.</li>
+            <li>To find peers, it joins the public <abbr title="Distributed Hash Table">DHT</abbr> network and announces itself on your local network. You can turn off both in its settings.</li>
+            <li>Every 30 minutes, it asks a server at retransmission.org for your public IP address, so it can tell trackers and other peers how to reach you over both IPv4 and IPv6. That server sees the address and the app's version, but nothing about you is logged. The code for that server is publicly available at <a href="https://github.com/retransmission/whatsmyipaddress">https://github.com/retransmission/whatsmyipaddress</a>. You can turn this off in <a href="{{ site.repo_url }}/blob/main/docs/Editing-Configuration-Files.md#misc"><code>settings.json</code></a>.</li>
+            <li>If you use a blocklist, it downloads updates from the address you chose.</li>
+            <li>On macOS, it checks for new versions of the app. You can turn this off in its settings.</li>
+         </ul>
+      </div>
+   </main>
