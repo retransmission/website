@@ -39,14 +39,10 @@ title: Download
                         alt="Windows" aria-hidden="true">
                      <h3>Windows</h3>
                      <p>
-                        <a href="{{ base }}retransmission-{{ v }}-x64.msi">retransmission-{{ v }}-x64.msi</a> <br/>
-                        <a href="{{ base }}retransmission-{{ v }}-x86.msi">retransmission-{{ v }}-x86.msi</a> <br/>
-                        Requires Windows 10 or later
-                     </p>
-                     <p class="small">
-                        <a href="{{ base }}retransmission-{{ v }}-qt5-x64.msi">retransmission-{{ v }}-qt5-x64.msi</a> <br/>
-                        <a href="{{ base }}retransmission-{{ v }}-qt5-x86.msi">retransmission-{{ v }}-qt5-x86.msi</a> <br/>
-                        Requires Windows 7 or later
+                        <a href="{{ base }}retransmission-{{ v }}-x64-setup.exe">retransmission-{{ v }}-x64-setup.exe</a> <br/>
+                        <a href="{{ base }}retransmission-{{ v }}-arm64-setup.exe">retransmission-{{ v }}-arm64-setup.exe</a> <br/>
+                        <a href="{{ base }}retransmission-{{ v }}-x86-setup.exe">retransmission-{{ v }}-x86-setup.exe</a> <br/>
+                        Requires Windows 10 version 1809 or later
                      </p>
                      <p>
                         <small class="text-muted">
@@ -112,10 +108,9 @@ title: Download
                      <div class="card-text">
 <pre>
 <a href="https://www.virustotal.com/en/file/{{ rel.sha256.dmg }}/analysis">{{ rel.sha256.dmg }}</a>  Retransmission-{{ v }}.dmg
-<a href="https://www.virustotal.com/en/file/{{ rel.sha256.win_x64 }}/analysis">{{ rel.sha256.win_x64 }}</a>  retransmission-{{ v }}-x64.msi
-<a href="https://www.virustotal.com/en/file/{{ rel.sha256.win_x86 }}/analysis">{{ rel.sha256.win_x86 }}</a>  retransmission-{{ v }}-x86.msi
-<a href="https://www.virustotal.com/en/file/{{ rel.sha256.win_qt5_x64 }}/analysis">{{ rel.sha256.win_qt5_x64 }}</a>  retransmission-{{ v }}-qt5-x64.msi
-<a href="https://www.virustotal.com/en/file/{{ rel.sha256.win_qt5_x86 }}/analysis">{{ rel.sha256.win_qt5_x86 }}</a>  retransmission-{{ v }}-qt5-x86.msi
+<a href="https://www.virustotal.com/en/file/{{ rel.sha256.win_x64 }}/analysis">{{ rel.sha256.win_x64 }}</a>  retransmission-{{ v }}-x64-setup.exe
+<a href="https://www.virustotal.com/en/file/{{ rel.sha256.win_arm64 }}/analysis">{{ rel.sha256.win_arm64 }}</a>  retransmission-{{ v }}-arm64-setup.exe
+<a href="https://www.virustotal.com/en/file/{{ rel.sha256.win_x86 }}/analysis">{{ rel.sha256.win_x86 }}</a>  retransmission-{{ v }}-x86-setup.exe
 <a href="https://www.virustotal.com/en/file/{{ rel.sha256.tarxz }}/analysis">{{ rel.sha256.tarxz }}</a>  retransmission-{{ v }}.tar.xz
 </pre>
                      <p class="card-text"> Windows MSI packages: free code signing provided by <a
