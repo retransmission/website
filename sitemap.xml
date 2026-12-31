@@ -11,6 +11,9 @@
         <priority>1.0</priority>
     </url>
     <url>
+        <loc>https://retransmission.org/screenshots</loc>
+    </url>
+    <url>
         <loc>https://retransmission.org/addons</loc>
     </url>
     <url>

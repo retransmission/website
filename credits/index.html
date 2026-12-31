@@ -4,105 +4,109 @@ active_nav: credits
 title: Credits
 description: The maintainers, emeriti, and translators behind the project.
 # Sections of the app repo's AUTHORS file to show.
-# `heading` defaults to the section's heading in AUTHORS.
 # _data/authors.json and _data/translators.json are generated from the app repo.
 # To refresh them, run _scripts/update-credits.py path/to/retransmission
-authors_sections:
-  - section: Maintainers
-  - section: Transmission Emeritus
-    heading: Emeritus
-    caption: Transmission's core team, before the fork.
 ---
-   <main id="content">
-      <div class="container px-4 py-5">
-         <h1 class="display-5 fw-bold mb-4">Credits</h1>
-         {%- for s in page.authors_sections %}
-         {%- assign section = site.data.authors.sections | where: "section", s.section | first %}
-         <section class="mb-4">
-            <h2>{{ s.heading | default: s.section }}</h2>
-            {%- if s.caption %}
-            <p class="text-muted">{{ s.caption }}</p>
-            {%- endif %}
-            <ul class="list-unstyled">
-               {%- for person in section.people %}
-               {%- if person.github %}
-               <li><a href="https://github.com/{{ person.github }}">{{ person.name | escape }}</a></li>
-               {%- else %}
-               <li>{{ person.name | escape }}</li>
-               {%- endif %}
-               {%- endfor %}
-            </ul>
-         </section>
+{%- assign maintainers = site.data.authors.sections | where: "section", "Maintainers" | first %}
+{%- assign emeritus = site.data.authors.sections | where: "section", "Transmission Emeritus" | first %}
+<div class="authors-grid">
+   <section class="authors-col">
+      <h2>The Team</h2>
+      <ul class="people-list">
+         {%- for person in maintainers.people %}
+         {%- if person.github %}
+         <li><a href="https://github.com/{{ person.github }}">{{ person.name | escape }}</a></li>
+         {%- else %}
+         <li>{{ person.name | escape }}</li>
+         {%- endif %}
          {%- endfor %}
-         {%- assign translators = site.data.translators %}
-         <section id="translators" class="mb-4">
-            <h2>Translators</h2>
-            <p class="text-muted">{{ translators.names }} names are credited for translating {{ site.brand }} and Transmission into {{ translators.languages.size }} languages.
-               Missing or misspelled? <a href="{{ site.repo_url }}/blob/main/TRANSLATORS">Edit TRANSLATORS</a>, or <a href="{{ site.repo_url }}/blob/main/docs/Translating.md">help translate</a>.</p>
-            <div class="translator-filter mb-3" hidden>
-               <label for="translator-filter" class="visually-hidden">Find a name or language</label>
-               <input id="translator-filter" type="search" class="form-control" placeholder="Find your name or language" autocomplete="off">
-               <p id="translator-filter-status" class="small text-muted mt-1 mb-0" aria-live="polite"></p>
-            </div>
-            <div class="translator-grid">
-               {%- for t in translators.languages %}
-               <div class="card translator-language" id="translators-{{ t.code }}" data-code="{{ t.code }}">
-                  <div class="card-body">
-                     <h3 class="h6 card-title"><span class="translator-language-name">{{ t.language | escape }}</span> <span class="text-muted fw-normal small">{{ t.leads.size | plus: t.translators.size }}</span></h3>
-                     {%- if t.leads.size > 0 %}
-                     <ul class="list-unstyled small mb-1">
-                        {%- for lead in t.leads %}
-                        <li><span class="translator-name">{{ lead.name | escape }}</span>{% for role in lead.roles %} <span class="badge translator-role">{{ role }}</span>{% endfor %}</li>
-                        {%- endfor %}
-                     </ul>
-                     {%- endif %}
-                     <ul class="list-unstyled translator-names small mb-0">
-                        {%- for name in t.translators %}<li><span class="translator-name">{{ name | escape }}</span></li>{% endfor %}
-                     </ul>
-                  </div>
-               </div>
-               {%- endfor %}
-            </div>
-         </section>
-         <script>
-            (() => {
-               // Letters that NFKD doesn't split into a base letter and marks.
-               // Keep in sync with LETTERS in _scripts/update-credits.py.
-               const letters = { ł: "l", ø: "o", đ: "d", ð: "d", æ: "ae", œ: "oe", ı: "i", þ: "th", ħ: "h" };
-               const fold = (s) => s.toLowerCase().normalize("NFKD").replace(/\p{M}/gu, "").replace(/[łøđðæœıþħ]/g, (c) => letters[c]);
-               const input = document.getElementById("translator-filter");
-               const status = document.getElementById("translator-filter-status");
-               const plural = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
-               const cards = [...document.querySelectorAll(".translator-language")].map((card) => ({
-                  card,
-                  language: fold(`${card.querySelector(".translator-language-name").textContent} ${card.dataset.code}`),
-                  names: [...card.querySelectorAll(".translator-name")].map((el) => ({ el, text: fold(el.textContent) })),
-               }));
-               input.addEventListener("input", () => {
-                  const query = fold(input.value.trim());
-                  let names = 0;
-                  let languages = 0;
-                  let languagesWithNames = 0;
-                  for (const { card, language, names: people } of cards) {
-                     let hits = 0;
-                     for (const person of people) {
-                        const hit = query !== "" && person.text.includes(query);
-                        person.el.classList.toggle("mark", hit);
-                        hits += hit;
-                     }
-                     const shown = !query || hits > 0 || language.includes(query);
-                     card.hidden = !shown;
-                     languages += shown;
-                     languagesWithNames += hits > 0;
-                     names += hits;
-                  }
-                  status.textContent = !query ? ""
-                     : languages === 0 ? "No matches."
-                     : names > 0 ? `${plural(names, "name")} in ${plural(languagesWithNames, "language")}`
-                     : plural(languages, "language");
-               });
-               input.closest(".translator-filter").hidden = false;
-            })();
-         </script>
+      </ul>
+   </section>
+
+   <section class="authors-col emeritus">
+      <div class="credits-head">
+         <h2>Emeritus</h2>
+         <p class="credits-caption">Transmission's team before the fork</p>
       </div>
-   </main>
+      <ul class="people-list two-col">
+         {%- for person in emeritus.people %}
+         {%- if person.github %}
+         <li><a href="https://github.com/{{ person.github }}">{{ person.name | escape }}</a></li>
+         {%- else %}
+         <li>{{ person.name | escape }}</li>
+         {%- endif %}
+         {%- endfor %}
+      </ul>
+   </section>
+</div>
+
+{%- assign translators = site.data.translators %}
+<section id="translators" class="translators-sec">
+   <h2>Translators</h2>
+   <p class="page-lead" style="margin-bottom:0.9rem;">
+      {{ translators.names }} names are credited for translating {{ site.brand }} and Transmission into {{ translators.languages.size }} languages.
+      Missing or misspelled? <a href="{{ site.repo_url }}/blob/main/TRANSLATORS">Edit TRANSLATORS</a>, or <a href="{{ site.repo_url }}/blob/main/docs/Translating.md">help translate</a>.
+   </p>
+   <div class="translator-filter" hidden>
+      <label for="translator-filter" class="visually-hidden">Find a name or language</label>
+      <input id="translator-filter" type="search" class="search-input" placeholder="Find your name or language" autocomplete="off">
+      <p id="translator-filter-status" class="filter-status" aria-live="polite"></p>
+   </div>
+   <div class="translator-grid">
+      {%- for t in translators.languages %}
+      <div class="translator-language" id="translators-{{ t.code }}" data-code="{{ t.code }}">
+         <h3><span class="translator-language-name">{{ t.language | escape }}</span> <span class="translator-count">{{ t.leads.size | plus: t.translators.size }}</span></h3>
+         {%- if t.leads.size > 0 %}
+         <ul class="translator-leads">
+            {%- for lead in t.leads %}
+            <li><span class="translator-name">{{ lead.name | escape }}</span>{% for role in lead.roles %} <span class="translator-role">{{ role }}</span>{% endfor %}</li>
+            {%- endfor %}
+         </ul>
+         {%- endif %}
+         <ul class="translator-names">
+            {%- for name in t.translators %}<li><span class="translator-name">{{ name | escape }}</span></li>{% endfor %}
+         </ul>
+      </div>
+      {%- endfor %}
+   </div>
+</section>
+<script>
+   (() => {
+      // Letters that NFKD doesn't split into a base letter and marks.
+      // Keep in sync with LETTERS in _scripts/update-credits.py.
+      const letters = { ł: "l", ø: "o", đ: "d", ð: "d", æ: "ae", œ: "oe", ı: "i", þ: "th", ħ: "h" };
+      const fold = (s) => s.toLowerCase().normalize("NFKD").replace(/\p{M}/gu, "").replace(/[łøđðæœıþħ]/g, (c) => letters[c]);
+      const input = document.getElementById("translator-filter");
+      const status = document.getElementById("translator-filter-status");
+      const plural = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
+      const cards = [...document.querySelectorAll(".translator-language")].map((card) => ({
+         card,
+         language: fold(`${card.querySelector(".translator-language-name").textContent} ${card.dataset.code}`),
+         names: [...card.querySelectorAll(".translator-name")].map((el) => ({ el, text: fold(el.textContent) })),
+      }));
+      input.addEventListener("input", () => {
+         const query = fold(input.value.trim());
+         let names = 0;
+         let languages = 0;
+         let languagesWithNames = 0;
+         for (const { card, language, names: people } of cards) {
+            let hits = 0;
+            for (const person of people) {
+               const hit = query !== "" && person.text.includes(query);
+               person.el.classList.toggle("mark", hit);
+               hits += hit;
+            }
+            const shown = !query || hits > 0 || language.includes(query);
+            card.hidden = !shown;
+            languages += shown;
+            languagesWithNames += hits > 0;
+            names += hits;
+         }
+         status.textContent = !query ? ""
+            : languages === 0 ? "No matches."
+            : names > 0 ? `${plural(names, "name")} in ${plural(languagesWithNames, "language")}`
+            : plural(languages, "language");
+      });
+      input.closest(".translator-filter").hidden = false;
+   })();
+</script>
