@@ -9,65 +9,71 @@ description: The maintainers, emeriti, and translators behind the project.
 ---
 {%- assign maintainers = site.data.authors.sections | where: "section", "Maintainers" | first %}
 {%- assign emeritus = site.data.authors.sections | where: "section", "Transmission Emeritus" | first %}
-<div class="authors-grid">
-   <section class="authors-col">
-      <h2>The Team</h2>
-      <ul class="people-list">
-         {%- for person in maintainers.people %}
-         {%- if person.github %}
-         <li><a href="https://github.com/{{ person.github }}">{{ person.name | escape }}</a></li>
-         {%- else %}
-         <li>{{ person.name | escape }}</li>
-         {%- endif %}
-         {%- endfor %}
-      </ul>
-   </section>
+<header class="band">
+   <div class="band-inner">
+      <h1 class="page-title">Credits</h1>
+   </div>
+</header>
 
-   <section class="authors-col emeritus">
-      <div class="credits-head">
-         <h2>Emeritus</h2>
-         <p class="credits-caption">Transmission's team before the fork</p>
-      </div>
-      <ul class="people-list two-col">
-         {%- for person in emeritus.people %}
-         {%- if person.github %}
-         <li><a href="https://github.com/{{ person.github }}">{{ person.name | escape }}</a></li>
-         {%- else %}
-         <li>{{ person.name | escape }}</li>
-         {%- endif %}
-         {%- endfor %}
-      </ul>
-   </section>
-</div>
+<section class="feature-section">
+   <h2>The Team</h2>
+   <ul class="people-list">
+      {%- for person in maintainers.people %}
+      {%- if person.github %}
+      <li><a href="https://github.com/{{ person.github }}">{{ person.name | escape }}</a></li>
+      {%- else %}
+      <li>{{ person.name | escape }}</li>
+      {%- endif %}
+      {%- endfor %}
+   </ul>
+</section>
+
+<section class="feature-section">
+   <div class="section-head">
+      <h2>Emeritus</h2>
+      <p>Transmission's team before the fork</p>
+   </div>
+   <ul class="people-list">
+      {%- for person in emeritus.people %}
+      {%- if person.github %}
+      <li><a href="https://github.com/{{ person.github }}">{{ person.name | escape }}</a></li>
+      {%- else %}
+      <li>{{ person.name | escape }}</li>
+      {%- endif %}
+      {%- endfor %}
+   </ul>
+</section>
 
 {%- assign translators = site.data.translators %}
-<section id="translators" class="translators-sec">
+<section id="translators" class="feature-section">
    <h2>Translators</h2>
-   <p class="page-lead" style="margin-bottom:0.9rem;">
-      {{ translators.names }} names are credited for translating {{ site.brand }} and Transmission into {{ translators.languages.size }} languages.
-      Missing or misspelled? <a href="{{ site.repo_url }}/blob/main/TRANSLATORS">Edit TRANSLATORS</a>, or <a href="{{ site.repo_url }}/blob/main/docs/Translating.md">help translate</a>.
-   </p>
-   <div class="translator-filter" hidden>
-      <label for="translator-filter" class="visually-hidden">Find a name or language</label>
-      <input id="translator-filter" type="search" class="search-input" placeholder="Find your name or language" autocomplete="off">
-      <p id="translator-filter-status" class="filter-status" aria-live="polite"></p>
-   </div>
-   <div class="translator-grid">
-      {%- for t in translators.languages %}
-      <div class="translator-language" id="translators-{{ t.code }}" data-code="{{ t.code }}">
-         <h3><span class="translator-language-name">{{ t.language | escape }}</span> <span class="translator-count">{{ t.leads.size | plus: t.translators.size }}</span></h3>
-         {%- if t.leads.size > 0 %}
-         <ul class="translator-leads">
-            {%- for lead in t.leads %}
-            <li><span class="translator-name">{{ lead.name | escape }}</span>{% for role in lead.roles %} <span class="translator-role">{{ role }}</span>{% endfor %}</li>
-            {%- endfor %}
-         </ul>
-         {%- endif %}
-         <ul class="translator-names">
-            {%- for name in t.translators %}<li><span class="translator-name">{{ name | escape }}</span></li>{% endfor %}
-         </ul>
+   <div>
+      <p>
+         {{ translators.names }} names are credited for translating {{ site.brand }} and Transmission into {{ translators.languages.size }} languages.
+         Missing or misspelled? <a href="{{ site.repo_url }}/blob/main/TRANSLATORS">Edit TRANSLATORS</a>, or <a href="{{ site.repo_url }}/blob/main/docs/Translating.md">help translate</a>.
+      </p>
+      <div class="translator-filter" hidden>
+         <label for="translator-filter" class="visually-hidden">Find a name or language</label>
+         <input id="translator-filter" type="search" class="search-input" placeholder="Find your name or language" autocomplete="off">
+         <p id="translator-filter-status" class="filter-status" aria-live="polite"></p>
       </div>
-      {%- endfor %}
+      <div class="translator-grid">
+         {%- for t in translators.languages %}
+         <div class="translator-language" id="translators-{{ t.code }}" data-code="{{ t.code }}">
+            <h3><span class="translator-language-name">{{ t.language | escape }}</span> <span class="translator-count">{{ t.leads.size | plus: t.translators.size }}</span></h3>
+            {%- if t.leads.size > 0 %}
+            <ul class="translator-leads">
+               {%- for lead in t.leads %}
+               <li><span class="translator-name">{{ lead.name | escape }}</span>{% for role in lead.roles %} <span class="translator-role">{{ role }}</span>{% endfor %}</li>
+               {%- endfor %}
+            </ul>
+            {%- endif %}
+            <ul class="translator-names">
+               {%- for name in t.translators %}<li><span class="translator-name">{{ name | escape }}</span></li>{% endfor %}
+            </ul>
+         </div>
+         {%- endfor %}
+      </div>
    </div>
 </section>
 <script>

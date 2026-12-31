@@ -7,9 +7,13 @@ description: Who signs our Windows installers, and what Retransmission sends ove
 approvers: [ckerr, mikedld]
 ---
 {% assign maintainers = site.data.authors.sections | where: "section", "Maintainers" | first %}
-<h1 class="page-title">Code Signing Policy</h1>
-<p class="page-lead" style="margin-bottom:0.65rem;">Free code signing provided by <a href="https://signpath.io/">SignPath.io</a>, certificate by <a href="https://signpath.org/">SignPath Foundation</a>.</p>
-<p class="page-lead">This covers the Windows installers of our releases and betas. <a href="/nightly">Nightly builds</a> are unsigned.</p>
+<header class="band">
+   <div class="band-inner">
+      <h1 class="page-title">Code Signing Policy</h1>
+      <p class="page-lead">Free code signing provided by <a href="https://signpath.io/">SignPath.io</a>, certificate by <a href="https://signpath.org/">SignPath Foundation</a>.</p>
+      <p class="page-lead">This covers the Windows installers of our releases and betas. <a href="/nightly">Nightly builds</a> are unsigned.</p>
+   </div>
+</header>
 
 <section class="feature-section">
    <h2>Team roles</h2>

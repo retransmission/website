@@ -1,24 +1,26 @@
 <a class="visually-hidden-focusable" href="#content">Skip Navigation</a>
 <header class="masthead">
-   <a href="/" class="masthead-inner">
-      <img src="/assets/images/retransmission_icon.png" alt="{{ site.brand }} Logo" width="48" height="48">
-      <div class="masthead-title">
-         <strong>{{ site.brand }}</strong>
-         <span>Shift Transmission into a higher gear</span>
-      </div>
-   </a>
+   <div class="masthead-inner">
+      <a href="/" class="brand">
+         <img src="/assets/images/icons/128.png" alt="{{ site.brand }} Logo" width="40" height="40">
+         <div>
+            <strong>{{ site.brand }}</strong>
+            <span>Shift Transmission into a higher gear</span>
+         </div>
+      </a>
+      <nav class="menubar" aria-label="Primary">
+         <ul>
+            <li><a href="/"{% if page.active_nav == 'home' %} class="active"{% endif %}>Home</a></li>
+            <li><a href="/download"{% if page.active_nav == 'download' %} class="active"{% endif %}>Download</a></li>
+            <li><a href="/screenshots"{% if page.active_nav == 'screenshots' %} class="active"{% endif %}>Screenshots</a></li>
+            <li><a href="/addons"{% if page.active_nav == 'addons' %} class="active"{% endif %}>Add-Ons</a></li>
+            <li><a href="{{ site.repo_url }}/discussions">Forums</a></li>
+            <li><a href="{{ site.repo_url }}">Development</a></li>
+            <li><a href="{{ site.repo_url }}/issues">Bugs</a></li>
+            <li><a href="/credits"{% if page.active_nav == 'credits' %} class="active"{% endif %}>Credits</a></li>
+            <li><a href="/donate"{% if page.active_nav == 'donate' %} class="active"{% endif %}>Donate</a></li>
+            <li><a href="/code-signing"{% if page.active_nav == 'privacy' %} class="active"{% endif %}>Privacy</a></li>
+         </ul>
+      </nav>
+   </div>
 </header>
-<nav class="menubar" aria-label="Primary">
-   <ul>
-      <li><a href="/"{% if page.active_nav == 'home' %} class="active"{% endif %}>Home</a></li>
-      <li><a href="/download"{% if page.active_nav == 'download' %} class="active"{% endif %}>Download</a></li>
-      <li><a href="/screenshots"{% if page.active_nav == 'screenshots' %} class="active"{% endif %}>Screenshots</a></li>
-      <li><a href="/addons"{% if page.active_nav == 'addons' %} class="active"{% endif %}>Add-Ons</a></li>
-      <li><a href="{{ site.repo_url }}/discussions">Forums</a></li>
-      <li><a href="{{ site.repo_url }}">Development</a></li>
-      <li><a href="{{ site.repo_url }}/issues">Bugs</a></li>
-      <li><a href="/credits"{% if page.active_nav == 'credits' %} class="active"{% endif %}>Credits</a></li>
-      <li><a href="/donate"{% if page.active_nav == 'donate' %} class="active"{% endif %}>Donate</a></li>
-      <li><a href="/code-signing"{% if page.active_nav == 'privacy' %} class="active"{% endif %}>Privacy</a></li>
-   </ul>
-</nav>
