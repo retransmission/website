@@ -3,10 +3,13 @@ layout: default
 active_nav: privacy
 title: Code Signing Policy
 description: Who signs our Windows installers, and what Retransmission sends over the network.
-# GitHub names of the maintainers who approve signatures in SignPath
-approvers: [ckerr, mikedld]
+# GitHub names of the maintainers who approve signatures in SignPath, by last name
+approvers: [mikedld, ckerr]
 ---
 {% assign maintainers = site.data.authors.sections | where: "section", "Maintainers" | first %}
+{% comment %} "Lastname|github" keys, so that people sort by last name {% endcomment %}
+{% capture keys %}{% for person in maintainers.people %}{{ person.name | split: " " | last }}|{{ person.github }}{% unless forloop.last %},{% endunless %}{% endfor %}{% endcapture %}
+{% assign keys = keys | split: "," | sort %}
 <header class="band">
    <div class="band-inner">
       <h1 class="page-title">Code Signing Policy</h1>
@@ -19,7 +22,7 @@ approvers: [ckerr, mikedld]
    <h2>Team roles</h2>
    <ul class="feature-bullets">
       <li>Committers and reviewers:
-         {% for person in maintainers.people %}<a href="https://github.com/{{ person.github }}">{{ person.name | escape }}</a>{% unless forloop.last %}, {% endunless %}{% endfor %}</li>
+         {% for key in keys %}{% assign github = key | split: "|" | last %}{% assign person = maintainers.people | where: "github", github | first %}<a href="https://github.com/{{ person.github }}">{{ person.name | escape }}</a>{% unless forloop.last %}, {% endunless %}{% endfor %}</li>
       <li>Approvers:
          {% for approver in page.approvers %}{% assign person = maintainers.people | where: "github", approver | first %}<a href="https://github.com/{{ person.github }}">{{ person.name | escape }}</a>{% unless forloop.last %}, {% endunless %}{% endfor %}</li>
    </ul>
