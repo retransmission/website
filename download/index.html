@@ -1,12 +1,19 @@
 ---
 layout: default
 active_nav: download
-title: Nightly Builds
-description: Development builds from the tip of the main branch.
+title: Downloads
+description: Downloads of Retransmission for macOS, Windows, and Linux.
 ---
-{% include nightly-builds.html %}
 {% comment %}
-TODO: when the first official release ships, replace the nightly include above
-with stable release rows reading from site.data.release (see _data/release.yml)
-and link to /nightly for development builds.
+TODO: when the first official release ships, replace the notice below with
+stable release rows reading from site.data.release (see _data/release.yml)
+and replace the nightly include with a link to /nightly.
 {% endcomment %}
+<header class="band">
+   <div class="band-inner">
+      <h1 class="page-title">Downloads</h1>
+      <p class="notice">Official builds coming in January 2027</p>
+   </div>
+</header>
+
+{% include nightly-builds.html section=true %}
