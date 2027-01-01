@@ -1,296 +1,741 @@
 @import url("roboto.css");
 
+/*
+ * The palette comes from the app icon: a dark ridged frame (header and footer),
+ * a brushed-metal face (.hero), and one red lacquered knob (.dl-btn).
+ */
 :root {
-  --bs-font-sans-serif: "Roboto", Roboto, system-ui, -apple-system, "Segoe UI",
-    Roboto, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif,
-    "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
-}
-
-a {
-  color: inherit;
-  transition: 0.2s;
-}
-
-main a:hover {
-  color: #BA0000;
-  opacity: 100%;
-}
-
-.btn {
-    white-space: nowrap;
-}
-
-.btn-min-width-300 {
-  min-width: 300px;
-}
-
-.btn-min-width-320 {
-  min-width: 320px;
-}
-
-.news-section {
-  background-image: url(images/homepage/gear_backgrounds/gear_2_background_2.jpg);
-  background-position: left bottom;
-  background-repeat: no-repeat;
-}
-
-.navgitbttn {
-  margin-bottom: 0px;
-  min-width: 120px;
-}
-
-.dlbeta {
-  opacity: 50%;
-}
-
-@media (min-width: 992px) {
-  .homepageheader {
-    background-image: url(images/homepage/gear_backgrounds/gear_1_background_2.jpg), url(images/homepage/gear_backgrounds/gear_2_background_2.jpg);
-    background-position: right center, left bottom;
-    background-repeat: no-repeat, no-repeat;
-  }
-
-  .carousel-inner {
-    box-shadow: 0px 9px 15px -3px rgba(0,0,0,0.66);
-    border-radius: 6px;
-    -webkit-border-radius: 6px;
-    -moz-border-radius: 7px;border-radius: 7px;
-  }
-
-  .navgitbttn {
-    margin-top: 1.5rem;
-  }
-
-}
-@media (max-width: 991px) {
-  .homepageheader {
-    background-image: url(images/homepage/gear_backgrounds/gear_2_background_3.jpg);
-    background-position: left top;
-    background-repeat: no-repeat;
-  }
-  .navgitbttn {
-    margin-top: 0.5rem;
-  }
-}
-
-blockquote {
-  font-size: 1.15rem;
-  margin-top: 10px;
-  color: #a5a5a5;
-}
-figcaption {
-  color: #a5a5a5;
-}
-
-.bg-rainbow {
-color: #fff;
-background: -webkit-gradient(linear, left top, right top, from(#140A17), color-stop(50%, #041e2a), to(#140A17));
-background: linear-gradient(to right, #140A17 0%, #041e2a 50%, #140A17 100%);
-}
-
-/* Site-wide announcement bar; text comes from _config.yml */
-.announcement-banner {
-  background: #198754;
-  color: #fff;
-  font-weight: 500;
-}
-
-.bd-placeholder-img {
-  font-size: 1.125rem;
-  text-anchor: middle;
-  -webkit-user-select: none;
-  -moz-user-select: none;
-  user-select: none;
-}
-
-@media (min-width: 768px) {
-  .bd-placeholder-img-lg {
-    font-size: 3.5rem;
-  }
-}
-
-.nav-link {
-  color:#ffff;
-}
-
-.nav-link:hover, .nav-link:focus, .nav-link:active {
-  color: #c10303;
-}
-
-.align-items-center { align-items: center; justify-content: center; }
-
-
-.btn-label {
-  position: relative;
-  left: -12px;
-  display: inline-block;
-  padding: 6px 12px;
-  background: rgba(0, 0, 0, 0.15);
-  border-radius: 3px 0 0 3px;
-}
-
-.btn-labeled {
-  padding-top: 0;
-  padding-bottom: 0;
-}
-
-.btn {
-  margin-bottom: 10px;
-}
-
-.changelog h3 {
-  color: #198754;
-}
-.card-logos img{
-  display: inline;
-  height:40px;
-  padding:5px;
-}
-
-.figure-caption {
-  color: #ffffff;
-}
-
-.blockquote-footer::before {
-  content: "~ ";
-}
-
-.active {
-  text-decoration: underline;
-  text-decoration-color: #c10303;
-  text-decoration-thickness: 3px;
-  text-underline-offset: 3px;
-}
-
-.btn-danger {
-  background-color:#D70008;
-}
-
-.btn-danger:hover {
-  background-color: #c10303;
-}
-
-.changelogmodalcontent {
-  text-align: left;
-}
-
-.modal-link a {
-  text-decoration: none;
-  font-size: 16px;
-}
-
-.modal-link a:hover {
-  color: #BA0000;
-  text-decoration: underline;
-  cursor:pointer;
-}
-
-.distro-logo {
-  height:  100px;
-  font-size: 106px;
+   color-scheme: light dark;
+   --page: #ffffff;
+   --text: #1b1b1c;
+   --muted: #58585b;
+   --rule: #dededf;
+   --field: #f4f4f4;
+   --frame: #232324;
+   --frame-ridge: #2a2a2b;
+   --frame-text: #cfcfd1;
+   --metal: linear-gradient(#e2e2e3, #fbfbfb 46%, #d8d8d9);
+   --metal-soft: linear-gradient(#fafafa, #ececed);
+   --metal-edge: #bcbcbe;
+   --red: #c20d14;
+   --knob: linear-gradient(#a50a10, #d3141b 28%, #c20d14 60%, #86060b);
+   --knob-hover: linear-gradient(#b80d13, #e21d25 28%, #d1121a 60%, #960a0f);
+   --wide: 1040px;
+   --gutter: 1.25rem;
 }
 
 @media (prefers-color-scheme: dark) {
-  :root {
-    color-scheme: dark;
-  }
-  body,
-  .dropdown-menu,
-  .dropdown-item,
-  .dropdown-item:hover,
-  .dropdown-item:focus,
-  .btn-outline-dark,
-  .list-group-item,
-  .modal-content,
-  .form-select,
-  .form-control,
-  .form-control:focus,
-  .card {
-    color: #eceff4;
-    background: #2e3440;
-  }
-  .list-group-item {
-    border-color: #888;
-  }
-  .form-select {
-    border-color: #222;
-  }
-  .dropdown-item:hover,
-  .dropdown-item:focus,
-  .card {
-    background: #3b4252;
-  }
-  .homepageheader,
-  .news-section {
-    background-image: initial;
-  }
-  .text-muted {
-    color: #81a1c1 !important
-  }
-  code {
-    color: #f87cba;
-  }
-  .form-control {
-    border-color: #4c566a;
-  }
-  .form-control::placeholder {
-    color: #81a1c1;
-  }
-  mark,
-  .mark {
-    background: #ebcb8b;
-    color: #2e3440;
-  }
+   :root {
+      --page: #161617;
+      --text: #ececed;
+      --muted: #a8a8ac;
+      --rule: #343436;
+      --field: #222224;
+      --frame: #0e0e0f;
+      --frame-ridge: #151516;
+      --metal: linear-gradient(#29292b, #38383a 46%, #222224);
+      --metal-soft: linear-gradient(#2e2e30, #252527);
+   --metal-edge: #444447;
+      --red: #ff5a5f;
+   }
 }
 
-/* Donate page — charity tiles */
-.charity-logo {
-   width: 100%;
-   max-width: 340px;
-   height: 120px;
-   padding: 1.25rem 1.5rem;
-   /* NOMC's logo is white, so the tile needs a dark backdrop regardless of theme. */
-   background: #000000;
-   border: 1px solid rgba(255, 255, 255, 0.12);
-   border-radius: 0.75rem;
+* {
+   box-sizing: border-box;
 }
-.charity-logo img {
-   max-height: 100%;
-   max-width: 100%;
-   width: auto;
+
+body {
+   margin: 0;
+   min-height: 100vh;
+   display: flex;
+   flex-direction: column;
+   font-family: "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+   background: var(--page);
+   color: var(--text);
+   line-height: 1.6;
+   overflow-wrap: break-word;
+   -webkit-font-smoothing: antialiased;
 }
-/* GiveRadar ships an icon only, so pair it with a wordmark. */
-.charity-logo-text {
-   color: #ffffff;
-   font-size: 1.75rem;
+
+h1,
+h2,
+h3 {
+   margin: 0;
+   line-height: 1.2;
+   letter-spacing: -0.015em;
+   text-wrap: balance;
+}
+
+p {
+   margin: 0;
+   text-wrap: pretty;
+}
+
+a {
+   color: inherit;
+   text-decoration: underline;
+   text-decoration-color: var(--red);
+   text-decoration-thickness: 1px;
+   text-underline-offset: 0.2em;
+}
+
+a:hover {
+   color: var(--red);
+}
+
+:focus-visible {
+   outline: 2px solid var(--red);
+   outline-offset: 3px;
+}
+
+/* Accessibility helpers */
+.visually-hidden,
+.visually-hidden-focusable:not(:focus):not(:focus-within) {
+   position: absolute !important;
+   width: 1px !important;
+   height: 1px !important;
+   padding: 0 !important;
+   margin: -1px !important;
+   overflow: hidden !important;
+   clip: rect(0, 0, 0, 0) !important;
+   white-space: nowrap !important;
+   border: 0 !important;
+}
+
+.visually-hidden-focusable:focus {
+   position: static;
+   display: block;
+   padding: 0.5rem 1rem;
+   text-align: center;
    font-weight: 700;
-   letter-spacing: 0.02em;
-}
-.charity-donate {
-   min-width: 18rem;
 }
 
-/* Credits page — translators */
-.translator-grid {
-   column-width: 17rem;
-   column-gap: 1rem;
+.img-fluid {
+   display: block;
+   max-width: 100%;
+   height: auto;
 }
-.translator-language {
-   break-inside: avoid;
+
+[hidden] {
+   display: none !important;
+}
+
+/* Header and footer: the icon's ridged frame */
+.masthead,
+.site-footer {
+   background: repeating-linear-gradient(135deg, var(--frame) 0 2px, var(--frame-ridge) 2px 4px);
+   color: var(--frame-text);
+}
+
+.masthead-inner {
+   width: min(100% - 2 * var(--gutter), var(--wide));
+   margin-inline: auto;
+   display: flex;
+   flex-wrap: wrap;
+   align-items: stretch;
+   justify-content: space-between;
+   column-gap: 1.5rem;
+}
+
+.masthead a {
+   color: inherit;
+   text-decoration: none;
+}
+
+.masthead a:hover {
+   color: #fff;
+}
+
+.brand {
+   display: flex;
+   align-items: center;
+   gap: 0.65rem;
+   padding-block: 0.7rem;
+}
+
+.brand img {
+   width: 40px;
+   height: 40px;
+}
+
+.brand strong {
+   display: block;
+   color: #fff;
+   font-size: 1.2rem;
+   line-height: 1.2;
+   letter-spacing: -0.01em;
+}
+
+.brand span {
+   display: block;
+   font-size: 0.8rem;
+   line-height: 1.3;
+}
+
+.menubar ul {
+   height: 100%;
+   margin: 0;
+   padding: 0;
+   list-style: none;
+   display: flex;
+   flex-wrap: wrap;
+}
+
+.menubar a {
+   height: 100%;
+   padding: 0.35rem 0.55rem;
+   display: flex;
+   align-items: center;
+   font-size: 0.875rem;
+   border-block: 3px solid transparent;
+}
+
+.menubar li:last-child a {
+   padding-right: 0;
+}
+
+.menubar a.active {
+   color: #fff;
+   border-bottom-color: #d3141b;
+}
+
+.announce-strip {
+   padding: 0.6rem var(--gutter);
+   background: #a50a10;
+   color: #fff;
+   font-size: 0.95rem;
+   text-align: center;
+}
+
+.site-footer {
+   margin-top: auto;
+   padding: 1.4rem var(--gutter);
+   font-size: 0.875rem;
+   text-align: center;
+}
+
+/* Page body: full-width bands, everything else in one centered column */
+main {
+   padding-bottom: 4rem;
+}
+
+main > :not(.band, script),
+.band-inner {
+   width: min(100% - 2 * var(--gutter), var(--wide));
+   margin-inline: auto;
+}
+
+.band {
+   background: var(--metal-soft);
+   border-bottom: 1px solid var(--metal-edge);
+   padding-block: 2.5rem;
+}
+
+.page-title {
+   font-size: clamp(1.9rem, 4.5vw, 2.5rem);
+}
+
+.page-lead {
+   margin-top: 0.7rem;
+   max-width: 68ch;
+   font-size: 1.06rem;
+}
+
+.nightly-meta {
+   margin-top: 0.45rem;
+   font-size: 0.9rem;
+   color: var(--muted);
+}
+
+.notice {
+   margin-top: 1.25rem;
+   padding: 1.1rem 1.4rem;
+   border-radius: 6px;
+   background: #a50a10;
+   color: #fff;
+   font-size: clamp(1.2rem, 3vw, 1.6rem);
+   font-weight: 700;
+   line-height: 1.3;
+}
+
+/* A page section with its own title and lead, such as nightlies under Downloads */
+.section-intro {
+   padding-top: 2.75rem;
+}
+
+.section-intro h2 {
+   font-size: clamp(1.6rem, 3.5vw, 1.9rem);
+}
+
+/* Home page hero */
+.hero {
+   background: var(--metal);
+   padding-block: 3.25rem;
+}
+
+.hero .band-inner {
+   display: grid;
+   grid-template-columns: minmax(0, 1fr) auto;
+   align-items: center;
+   gap: 2rem 4rem;
+}
+
+.hero h1 {
+   font-size: clamp(2.1rem, 5vw, 3.1rem);
+   line-height: 1.08;
+   letter-spacing: -0.028em;
+}
+
+.hero p {
+   margin-top: 1.1rem;
+   max-width: 58ch;
+   font-size: 1.1rem;
+}
+
+.hero-icon {
+   width: clamp(220px, 28vw, 330px);
+   height: auto;
+}
+
+.cta-row {
+   display: flex;
+   flex-wrap: wrap;
+   align-items: center;
+   gap: 1rem 1.6rem;
+   margin-top: 1.8rem;
+}
+
+/* Barrel-shaped, like the icon's gear-shift knob */
+.dl-btn {
+   display: inline-flex;
+   align-items: center;
+   gap: 0.6rem;
+   padding: 0.8rem 1.9rem;
+   border-radius: 0.8rem / 50%;
+   background: var(--knob);
+   box-shadow: 0 2px 5px rgba(0, 0, 0, 0.35);
+   color: #fff;
+   font-size: 1.15rem;
+   font-weight: 700;
+   line-height: 1.3;
+   text-decoration: none;
+}
+
+.dl-btn:hover {
+   background: var(--knob-hover);
+   color: #fff;
+}
+
+.rn-btn {
+   font-weight: 700;
+}
+
+/* Sections: heading on the left, content on the right */
+.feature-section {
+   display: grid;
+   grid-template-columns: 15rem minmax(0, 1fr);
+   column-gap: 2.5rem;
+   align-items: start;
+   padding-block: 2.5rem;
+}
+
+.feature-section + .feature-section {
+   border-top: 1px solid var(--rule);
+}
+
+.feature-section > * {
+   grid-column: 2;
+}
+
+.feature-section > h2,
+.feature-section > .section-head {
+   grid-column: 1;
+   grid-row: 1 / span 2;
+}
+
+.feature-section h2 {
+   font-size: 1.35rem;
+}
+
+.section-head p {
+   margin-top: 0.5rem;
+   color: var(--muted);
+   font-size: 0.95rem;
+}
+
+.section-lead {
    margin-bottom: 1rem;
 }
+
+.feature-bullets,
+.link-list {
+   margin: 0;
+   padding: 0;
+   display: grid;
+   grid-template-columns: minmax(0, 1fr);
+   gap: 0.5rem;
+   line-height: 1.5;
+}
+
+.feature-bullets {
+   padding-left: 1.1rem;
+}
+
+.feature-bullets li::marker {
+   color: var(--muted);
+}
+
+.sub-bullets {
+   margin: 0.35rem 0 0;
+   padding-left: 1.1rem;
+   display: grid;
+   gap: 0.25rem;
+   color: var(--muted);
+}
+
+.link-list {
+   list-style: none;
+}
+
+.link-list a {
+   font-weight: 700;
+}
+
+/* Lists made mostly of links stay quiet until hovered */
+.link-list a:not(:hover),
+.people-list a:not(:hover) {
+   text-decoration-color: var(--metal-edge);
+}
+
+.compare {
+   margin: -0.9rem 0 0;
+}
+
+.compare > div {
+   display: grid;
+   grid-template-columns: 13rem minmax(0, 1fr);
+   gap: 0.25rem 1.5rem;
+   padding-block: 0.9rem;
+}
+
+.compare > div + div {
+   border-top: 1px solid var(--rule);
+}
+
+.compare dt {
+   font-size: 1.1rem;
+   font-weight: 700;
+   line-height: 1.4;
+}
+
+.compare dd {
+   margin: 0;
+}
+
+/* Rows of logo, text, and actions: downloads and charities */
+.row {
+   display: grid;
+   grid-template-columns: 56px minmax(0, 1fr) 13.5rem;
+   align-items: start;
+   gap: 1rem 2rem;
+   padding-block: 2rem;
+}
+
+.row + .row {
+   border-top: 1px solid var(--rule);
+}
+
+.row > .row-full {
+   grid-column: 2 / -1;
+}
+
+.row :is(h2, h3) {
+   font-size: 1.35rem;
+}
+
+.row p {
+   margin-top: 0.4rem;
+   max-width: 65ch;
+   color: var(--muted);
+}
+
+.os-logo-wrap img,
+.os-logo-wrap svg {
+   display: block;
+   width: 56px;
+   height: 56px;
+   object-fit: contain;
+}
+
+.row-links {
+   display: grid;
+   gap: 0.5rem;
+}
+
+.btn {
+   display: block;
+   padding: 0.55rem 0.9rem;
+   border: 1px solid var(--metal-edge);
+   border-radius: 6px;
+   background: var(--metal-soft);
+   font-size: 0.925rem;
+   font-weight: 700;
+   line-height: 1.4;
+   text-align: center;
+   text-decoration: none;
+}
+
+.btn:hover {
+   border-color: var(--red);
+}
+
+pre.ppa-box {
+   margin: 0.8rem 0;
+   padding: 0.9rem 1.1rem;
+   background: var(--field);
+   border-radius: 6px;
+   font-size: 0.95rem;
+   line-height: 1.6;
+   overflow-x: auto;
+}
+
+code {
+   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+   font-size: 0.88em;
+   padding: 0.1rem 0.3rem;
+   background: var(--field);
+   border-radius: 4px;
+   overflow-wrap: anywhere;
+}
+
+pre code {
+   padding: 0;
+   overflow-wrap: normal;
+}
+
+.band code {
+   background: rgba(128, 128, 128, 0.2);
+}
+
+.charity {
+   grid-template-columns: 180px minmax(0, 1fr) 13.5rem;
+}
+
+.charity-badge {
+   height: 88px;
+   padding: 0.8rem;
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   gap: 0.55rem;
+   border-radius: 6px;
+   background: #fff;
+   box-shadow: 0 0 0 1px var(--rule);
+}
+
+.charity-badge.on-dark {
+   background: #1b2430;
+}
+
+.charity-badge img {
+   max-height: 100%;
+   max-width: 100%;
+   object-fit: contain;
+}
+
+.giveradar-word {
+   color: #1b1b1c;
+   font-size: 1.25rem;
+   font-weight: 700;
+   letter-spacing: -0.01em;
+}
+
+/* Screenshots page */
+.pending-row {
+   display: flex;
+   justify-content: space-between;
+   align-items: baseline;
+   gap: 1rem;
+   padding-block: 1.25rem;
+}
+
+.pending-row + .pending-row {
+   border-top: 1px solid var(--rule);
+}
+
+.pending-row h2 {
+   font-size: 1.2rem;
+}
+
+.pending-row span {
+   color: var(--muted);
+}
+
+/* Credits page */
+.people-list {
+   list-style: none;
+   margin: 0;
+   padding: 0;
+   display: grid;
+   grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+   gap: 0.5rem 1.5rem;
+}
+
+.search-input {
+   display: block;
+   width: 100%;
+   margin-top: 1.1rem;
+   padding: 0.7rem 0.9rem;
+   font: inherit;
+   color: var(--text);
+   background: var(--field);
+   border: 1px solid var(--metal-edge);
+   border-radius: 6px;
+}
+
+.filter-status {
+   min-height: 1.5rem;
+   margin-top: 0.35rem;
+   font-size: 0.9rem;
+   color: var(--muted);
+}
+
+.translator-grid {
+   column-width: 18rem;
+   column-gap: 2.5rem;
+}
+
+.translator-language {
+   break-inside: avoid;
+   padding-block: 0.9rem 1.1rem;
+   border-top: 1px solid var(--rule);
+}
+
+.translator-language h3 {
+   font-size: 1rem;
+   display: flex;
+   align-items: baseline;
+   justify-content: space-between;
+   gap: 0.5rem;
+}
+
+.translator-count {
+   color: var(--muted);
+   font-weight: 400;
+   font-size: 0.875rem;
+}
+
+.translator-language ul {
+   list-style: none;
+   margin: 0.3rem 0 0;
+   padding: 0;
+   font-size: 0.875rem;
+   line-height: 1.5;
+}
+
+.translator-names {
+   color: var(--muted);
+}
+
 .translator-name {
    unicode-bidi: isolate;
 }
+
 .translator-names li {
    display: inline;
 }
+
 .translator-names li:not(:last-child)::after {
    content: ", ";
 }
+
 .translator-role {
-   color: inherit;
-   font-weight: 500;
-   border: 1px solid currentColor;
-   opacity: 0.7;
+   margin-left: 0.2rem;
+   color: var(--muted);
+   font-size: 0.8rem;
+}
+
+.mark {
+   background: #fde047;
+   color: #1b1b1c;
+   padding: 0 0.12rem;
+   border-radius: 2px;
+}
+
+/* 404 page */
+.lost {
+   padding-top: 2.5rem;
+}
+
+@media (max-width: 1080px) {
+   .masthead-inner {
+      flex-direction: column;
+   }
+   .brand {
+      padding-bottom: 0.3rem;
+   }
+   .menubar ul {
+      margin-inline: -0.55rem;
+   }
+   .menubar a {
+      padding-block: 0.4rem;
+      border-top: 0;
+   }
+}
+
+@media (max-width: 760px) {
+   .band {
+      padding-block: 1.75rem;
+   }
+   .hero .band-inner {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.75rem;
+   }
+   .hero-icon {
+      width: 132px;
+      margin-left: -10px;
+      order: -1;
+   }
+   .feature-section {
+      grid-template-columns: minmax(0, 1fr);
+      row-gap: 0.9rem;
+      padding-block: 1.9rem;
+   }
+   .feature-section > *,
+   .feature-section > h2,
+   .feature-section > .section-head {
+      grid-column: 1;
+      grid-row: auto;
+   }
+   .section-lead {
+      margin-bottom: 0;
+   }
+   .compare {
+      margin-top: -0.4rem;
+   }
+   .compare > div {
+      grid-template-columns: minmax(0, 1fr);
+   }
+   .row {
+      grid-template-columns: 40px minmax(0, 1fr);
+      column-gap: 1rem;
+      padding-block: 1.6rem;
+   }
+   .row > .row-links {
+      grid-column: 2;
+   }
+   .os-logo-wrap img,
+   .os-logo-wrap svg {
+      width: 40px;
+      height: 40px;
+   }
+   .charity {
+      grid-template-columns: minmax(0, 1fr);
+   }
+   .charity > .row-links {
+      grid-column: 1;
+   }
+   .charity-badge {
+      width: 180px;
+   }
 }

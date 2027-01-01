@@ -3,31 +3,26 @@
 
 <head>
    <meta charset="utf-8">
-   <link rel="shortcut icon" type="image/jpg" href="/favicon.ico" />
+   <link rel="shortcut icon" type="image/x-icon" href="/favicon.ico">
    <meta name="viewport" content="width=device-width, initial-scale=1">
    <meta name="description" content="{{ page.description | default: site.description }}">
    <title>{% if page.title %}{{ site.brand }} | {{ page.title }}{% else %}{{ site.brand }}{% endif %}</title>
-   <!-- Bootstrap core CSS -->
-   <link href="/assets/bootstrap.min.css" type="text/css" rel="stylesheet">
    <!-- Favicons -->
    <link rel="apple-touch-icon" href="/assets/images/icons/1024.png" sizes="180x180">
    <link rel="icon" href="/assets/images/icons/32.png" sizes="32x32" type="image/png">
    <link rel="icon" href="/assets/images/icons/16.png" sizes="16x16" type="image/png">
    <link rel="icon" href="/assets/images/icons/favicon.ico">
-   <link href="/assets/fontawesome.css" rel="stylesheet">
    <link href="/assets/style.css" type="text/css" rel="stylesheet">
    <script type="application/ld+json">
       {
-         "@context": "http://schema.org",
+         "@context": "https://schema.org",
          "@type": "SoftwareApplication",
-         "applicationCategory": "MultimediaApplication",
-         "name": "{{ site.brand }}",
-         "description": "{{ site.description }}",
-         "image": "/assets/images/retransmission_icon.png",
-         "screenshot": ["/assets/images/homepage/carousel_homepage/screenshot_mac_full_window.png", ["/assets/images/homepage/carousel_homepage/screenshot_windows.png", ["/assets/images/homepage/carousel_homepage/screenshot_linux.png"],
-         "url": "{{ site.url | remove: 'https://' }}",
+         "applicationCategory": "NetworkApplication",
+         "name": {{ site.brand | jsonify }},
+         "description": {{ site.description | jsonify }},
+         "image": "{{ site.url }}/assets/images/retransmission_icon.png",
+         "url": {{ site.url | jsonify }},
          "operatingSystem": ["macOS", "Windows", "Linux", "Unix"],
-         {% comment %}"softwareVersion": ["{{ site.data.release.version }}"],{% endcomment %}
          "offers": {
             "@type": "Offer",
             "price": "0"
@@ -36,12 +31,13 @@
    </script>
 </head>
 
-<body class="d-flex flex-column min-vh-100">
-   {% include announcement.html %}
+<body>
    {% include nav.html %}
-   {{ content }}
+   {% include announcement.html %}
+   <main id="content">
+      {{ content }}
+   </main>
    {% include footer.html %}
-   <script src="/assets/bootstrap.bundle.min.js"></script>
 </body>
 
 </html>
